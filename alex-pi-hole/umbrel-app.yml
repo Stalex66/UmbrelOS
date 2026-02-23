@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: alex-pi-hole
+name: Pi-hole
+tagline: Network-wide ad blocking
+icon: logo.svg
+category: networking
+version: "2025.11.1"
+port: 8081
+description: >-
+  Pi-hole blocks ads, trackers, and malicious domains for every device on your
+  network by acting as your DNS server.
+developer: Pi-hole Team
+website: https://pi-hole.net/
+submitter: alex
+submission: https://github.com/pi-hole/docker-pi-hole
+repo: https://github.com/pi-hole/docker-pi-hole
+support: https://discourse.pi-hole.net/
+gallery: []
+releaseNotes: >-
+  Initial custom Umbrel app store release with Pi-hole Docker image 2025.11.1.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

@@ -1,0 +1,25 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: alex-pi-hole_server_1
+      APP_PORT: 80
+
+  server:
+    image: pihole/pihole:2025.11.1
+    container_name: alex-pi-hole_server_1
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    environment:
+      TZ: "${DEVICE_TIMEZONE:-UTC}"
+      FTLCONF_webserver_api_password: "${APP_PASSWORD}"
+      FTLCONF_dns_listeningMode: "all"
+      FTLCONF_dns_upstreams: "1.1.1.1;1.0.0.1"
+    volumes:
+      - ${APP_DATA_DIR}/etc-pihole:/etc/pihole
+      - ${APP_DATA_DIR}/etc-dnsmasq.d:/etc/dnsmasq.d
